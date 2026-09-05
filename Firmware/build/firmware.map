@@ -1,0 +1,249 @@
+Archive member included to satisfy reference by file (symbol)
+
+/usr/lib/gcc/arm-none-eabi/16.2.0/thumb/v6-m/nofp/libgcc.a(_udivsi3.o)
+                              build/system_stm32g0xx.o (__aeabi_uidiv)
+/usr/lib/gcc/arm-none-eabi/16.2.0/thumb/v6-m/nofp/libgcc.a(_dvmd_tls.o)
+                              /usr/lib/gcc/arm-none-eabi/16.2.0/thumb/v6-m/nofp/libgcc.a(_udivsi3.o) (__aeabi_idiv0)
+
+Merging object attributes
+
+
+Discarded input sections
+
+ .text          0x00000000        0x0 build/main.o
+ .data          0x00000000        0x0 build/main.o
+ .bss           0x00000000        0x0 build/main.o
+ .text          0x00000000        0x0 build/system_stm32g0xx.o
+ .data          0x00000000        0x0 build/system_stm32g0xx.o
+ .bss           0x00000000        0x0 build/system_stm32g0xx.o
+ .text.SystemCoreClockUpdate
+                0x00000000       0x98 build/system_stm32g0xx.o
+ .rodata.APBPrescTable
+                0x00000000       0x20 build/system_stm32g0xx.o
+ .rodata.AHBPrescTable
+                0x00000000       0x40 build/system_stm32g0xx.o
+ .data.SystemCoreClock
+                0x00000000        0x4 build/system_stm32g0xx.o
+ .text          0x00000000       0x14 build/startup_stm32g030xx.o
+ .data          0x00000000        0x0 build/startup_stm32g030xx.o
+ .bss           0x00000000        0x0 build/startup_stm32g030xx.o
+ .text          0x00000000       0x8c /usr/lib/gcc/arm-none-eabi/16.2.0/thumb/v6-m/nofp/libgcc.a(_udivsi3.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/16.2.0/thumb/v6-m/nofp/libgcc.a(_udivsi3.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/16.2.0/thumb/v6-m/nofp/libgcc.a(_udivsi3.o)
+ .debug_frame   0x00000000       0x20 /usr/lib/gcc/arm-none-eabi/16.2.0/thumb/v6-m/nofp/libgcc.a(_udivsi3.o)
+ .debug_line    0x00000000       0x61 /usr/lib/gcc/arm-none-eabi/16.2.0/thumb/v6-m/nofp/libgcc.a(_udivsi3.o)
+ .debug_line_str
+                0x00000000       0x92 /usr/lib/gcc/arm-none-eabi/16.2.0/thumb/v6-m/nofp/libgcc.a(_udivsi3.o)
+ .debug_info    0x00000000       0x3d /usr/lib/gcc/arm-none-eabi/16.2.0/thumb/v6-m/nofp/libgcc.a(_udivsi3.o)
+ .debug_abbrev  0x00000000       0x28 /usr/lib/gcc/arm-none-eabi/16.2.0/thumb/v6-m/nofp/libgcc.a(_udivsi3.o)
+ .debug_aranges
+                0x00000000       0x20 /usr/lib/gcc/arm-none-eabi/16.2.0/thumb/v6-m/nofp/libgcc.a(_udivsi3.o)
+ .debug_str     0x00000000       0xb9 /usr/lib/gcc/arm-none-eabi/16.2.0/thumb/v6-m/nofp/libgcc.a(_udivsi3.o)
+ .ARM.attributes
+                0x00000000       0x1e /usr/lib/gcc/arm-none-eabi/16.2.0/thumb/v6-m/nofp/libgcc.a(_udivsi3.o)
+ .text          0x00000000        0x4 /usr/lib/gcc/arm-none-eabi/16.2.0/thumb/v6-m/nofp/libgcc.a(_dvmd_tls.o)
+ .data          0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/16.2.0/thumb/v6-m/nofp/libgcc.a(_dvmd_tls.o)
+ .bss           0x00000000        0x0 /usr/lib/gcc/arm-none-eabi/16.2.0/thumb/v6-m/nofp/libgcc.a(_dvmd_tls.o)
+ .debug_line    0x00000000       0x4a /usr/lib/gcc/arm-none-eabi/16.2.0/thumb/v6-m/nofp/libgcc.a(_dvmd_tls.o)
+ .debug_line_str
+                0x00000000       0x92 /usr/lib/gcc/arm-none-eabi/16.2.0/thumb/v6-m/nofp/libgcc.a(_dvmd_tls.o)
+ .debug_info    0x00000000       0x3c /usr/lib/gcc/arm-none-eabi/16.2.0/thumb/v6-m/nofp/libgcc.a(_dvmd_tls.o)
+ .debug_abbrev  0x00000000       0x26 /usr/lib/gcc/arm-none-eabi/16.2.0/thumb/v6-m/nofp/libgcc.a(_dvmd_tls.o)
+ .debug_aranges
+                0x00000000       0x20 /usr/lib/gcc/arm-none-eabi/16.2.0/thumb/v6-m/nofp/libgcc.a(_dvmd_tls.o)
+ .debug_str     0x00000000       0xba /usr/lib/gcc/arm-none-eabi/16.2.0/thumb/v6-m/nofp/libgcc.a(_dvmd_tls.o)
+ .ARM.attributes
+                0x00000000       0x1e /usr/lib/gcc/arm-none-eabi/16.2.0/thumb/v6-m/nofp/libgcc.a(_dvmd_tls.o)
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+RAM              0x20000000         0x00002000         xrw
+FLASH            0x08000000         0x00008000         xr
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD build/main.o
+LOAD build/system_stm32g0xx.o
+LOAD build/startup_stm32g030xx.o
+                0x20002000                        _estack = (ORIGIN (RAM) + LENGTH (RAM))
+                0x20001c00                        _sstack = (_estack - _Min_Stack_Size)
+                0x00000200                        _Min_Heap_Size = 0x200
+                0x00000400                        _Min_Stack_Size = 0x400
+
+.isr_vector     0x08000000       0xb8
+                0x08000000                        . = ALIGN (0x4)
+ *(.isr_vector)
+ .isr_vector    0x08000000       0xb8 build/startup_stm32g030xx.o
+                0x08000000                g_pfnVectors
+                0x080000b8                        . = ALIGN (0x4)
+
+.text           0x080000b8       0xa8
+                0x080000b8                        . = ALIGN (0x4)
+ *(.text)
+ *(.text*)
+ .text.startup.main
+                0x080000b8       0x54 build/main.o
+                0x080000b8                main
+ .text.SystemInit
+                0x0800010c        0x4 build/system_stm32g0xx.o
+                0x0800010c                SystemInit
+ .text.Reset_Handler
+                0x08000110       0x4c build/startup_stm32g030xx.o
+                0x08000110                Reset_Handler
+ .text.Default_Handler
+                0x0800015c        0x2 build/startup_stm32g030xx.o
+                0x0800015c                TIM1_CC_IRQHandler
+                0x0800015c                HardFault_Handler
+                0x0800015c                SysTick_Handler
+                0x0800015c                PendSV_Handler
+                0x0800015c                NMI_Handler
+                0x0800015c                I2C1_IRQHandler
+                0x0800015c                RTC_TAMP_IRQHandler
+                0x0800015c                SPI1_IRQHandler
+                0x0800015c                DMA1_Ch4_5_DMAMUX1_OVR_IRQHandler
+                0x0800015c                EXTI2_3_IRQHandler
+                0x0800015c                ADC1_IRQHandler
+                0x0800015c                I2C2_IRQHandler
+                0x0800015c                TIM17_IRQHandler
+                0x0800015c                TIM16_IRQHandler
+                0x0800015c                TIM3_IRQHandler
+                0x0800015c                EXTI4_15_IRQHandler
+                0x0800015c                RCC_IRQHandler
+                0x0800015c                DMA1_Channel1_IRQHandler
+                0x0800015c                Default_Handler
+                0x0800015c                TIM14_IRQHandler
+                0x0800015c                EXTI0_1_IRQHandler
+                0x0800015c                SPI2_IRQHandler
+                0x0800015c                SVC_Handler
+                0x0800015c                WWDG_IRQHandler
+                0x0800015c                DMA1_Channel2_3_IRQHandler
+                0x0800015c                USART2_IRQHandler
+                0x0800015c                FLASH_IRQHandler
+                0x0800015c                USART1_IRQHandler
+                0x0800015c                TIM1_BRK_UP_TRG_COM_IRQHandler
+ *(.glue_7)
+ .glue_7        0x0800015e        0x0 linker stubs
+ *(.glue_7t)
+ .glue_7t       0x0800015e        0x0 linker stubs
+ *(.eh_frame)
+ *(.init)
+ *(.fini)
+                0x08000160                        . = ALIGN (0x4)
+ *fill*         0x0800015e        0x2 
+                0x08000160                        _etext = .
+
+.vfp11_veneer   0x08000160        0x0
+ .vfp11_veneer  0x08000160        0x0 linker stubs
+
+.v4_bx          0x08000160        0x0
+ .v4_bx         0x08000160        0x0 linker stubs
+
+.iplt           0x08000160        0x0
+ .iplt          0x08000160        0x0 build/startup_stm32g030xx.o
+
+.rel.dyn        0x08000160        0x0
+ .rel.iplt      0x08000160        0x0 build/startup_stm32g030xx.o
+
+.rodata         0x08000160        0x0
+                0x08000160                        . = ALIGN (0x4)
+ *(.rodata)
+ *(.rodata*)
+                0x08000160                        . = ALIGN (0x4)
+
+.ARM.extab      0x08000160        0x0
+                0x08000160                        . = ALIGN (0x4)
+ *(.ARM.extab* .gnu.linkonce.armextab.*)
+                0x08000160                        . = ALIGN (0x4)
+
+.ARM            0x08000160        0x0
+                0x08000160                        . = ALIGN (0x4)
+                0x08000160                        __exidx_start = .
+ *(.ARM.exidx*)
+                0x08000160                        __exidx_end = .
+                0x08000160                        . = ALIGN (0x4)
+
+.preinit_array  0x08000160        0x0
+                0x08000160                        . = ALIGN (0x4)
+                [!provide]                        PROVIDE (__preinit_array_start = .)
+ *(.preinit_array*)
+                [!provide]                        PROVIDE (__preinit_array_end = .)
+                0x08000160                        . = ALIGN (0x4)
+
+.init_array     0x08000160        0x0
+                0x08000160                        . = ALIGN (0x4)
+                [!provide]                        PROVIDE (__init_array_start = .)
+ *(SORT_BY_NAME(.init_array.*))
+ *(.init_array*)
+                [!provide]                        PROVIDE (__init_array_end = .)
+                0x08000160                        . = ALIGN (0x4)
+
+.fini_array     0x08000160        0x0
+                0x08000160                        . = ALIGN (0x4)
+                [!provide]                        PROVIDE (__fini_array_start = .)
+ *(SORT_BY_NAME(.fini_array.*))
+ *(.fini_array*)
+                [!provide]                        PROVIDE (__fini_array_end = .)
+                0x08000160                        . = ALIGN (0x4)
+                0x08000160                        _sidata = LOADADDR (.data)
+
+.data           0x20000000        0x0 load address 0x08000160
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _sdata = .
+ *(.data)
+ *(.data*)
+ *(.RamFunc)
+ *(.RamFunc*)
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _edata = .
+
+.igot.plt       0x20000000        0x0 load address 0x08000160
+ .igot.plt      0x20000000        0x0 build/startup_stm32g030xx.o
+                0x20000000                        . = ALIGN (0x4)
+
+.bss            0x20000000        0x0 load address 0x08000160
+                0x20000000                        _sbss = .
+                0x20000000                        __bss_start__ = _sbss
+ *(.bss)
+ *(.bss*)
+ *(COMMON)
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _ebss = .
+                0x20000000                        __bss_end__ = _ebss
+
+._user_heap_stack
+                0x20000000      0x600 load address 0x08000160
+                0x20000000                        . = ALIGN (0x8)
+                [!provide]                        PROVIDE (end = .)
+                [!provide]                        PROVIDE (_end = .)
+                0x20000200                        . = (. + _Min_Heap_Size)
+ *fill*         0x20000000      0x200 
+                0x20000600                        . = (. + _Min_Stack_Size)
+ *fill*         0x20000200      0x400 
+                0x20000600                        . = ALIGN (0x8)
+
+/DISCARD/
+ libc.a(*)
+ libm.a(*)
+ libgcc.a(*)
+OUTPUT(build/firmware.elf elf32-littlearm)
+LOAD linker stubs
+LOAD /usr/lib/gcc/arm-none-eabi/16.2.0/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libc.a
+LOAD /usr/lib/gcc/arm-none-eabi/16.2.0/../../../../arm-none-eabi/lib/thumb/v6-m/nofp/libm.a
+LOAD /usr/lib/gcc/arm-none-eabi/16.2.0/thumb/v6-m/nofp/libgcc.a
+
+.comment        0x00000000       0x1e
+ .comment       0x00000000       0x1e build/main.o
+                                 0x1f (size before relaxing)
+ .comment       0x0000001e        0x0 build/system_stm32g0xx.o
+                                 0x1f (size before relaxing)
+
+.ARM.attributes
+                0x00000000       0x2a
+ .ARM.attributes
+                0x00000000       0x2c build/main.o
+ .ARM.attributes
+                0x0000002c       0x2c build/system_stm32g0xx.o
+ .ARM.attributes
+                0x00000058       0x22 build/startup_stm32g030xx.o
