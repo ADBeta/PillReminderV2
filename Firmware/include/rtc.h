@@ -57,6 +57,26 @@ typedef struct {
 
 
 /*** Function Declarations ***************************************************/
+/// @brief Enables LSCO on the internally mapped pin     NOTE: PA2 on the G030
+/// using LSE as source
+/// @param None
+/// @return None
+void rtc_enable_lcso(void);
+
+
+/// @brief Disables LCSO on the internally mapped pin    NOTE: PA2 on the G030
+/// @param None
+/// @return None
+void rtc_disable_lcso(void);
+
+
+/// @brief Sets the RTC Calibration register based on the given Milli-ppm
+/// offset measured as needed
+/// @param None
+/// @return None
+void rtc_set_calibration(const int32_t ppm_milli);
+
+
 /// @brief Sets the RTCs Time and Date from the given timedate struct
 /// @param timedate, Pointer to Time and Date values to set
 /// @return None

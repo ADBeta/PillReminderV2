@@ -36,6 +36,78 @@
 
 
 /*** Function Definitions ****************************************************/
+void rtc_enable_lcso(void)
+{
+	// Enable GPIOA, and set up PA2 as AF0
+	RCC->IOPENR   |= RCC_IOPENR_GPIOAEN;
+	GPIOA->MODER  &= ~(3UL << GPIO_MODER_MODE2_Pos);
+	GPIOA->MODER  |=  (2UL << GPIO_MODER_MODE2_Pos);
+	GPIOA->AFR[0] &= ~(0xFUL << GPIO_AFRL_AFSEL2_Pos);
+
+	// Push-pull, no pull-up/down
+	GPIOA->OTYPER &= ~(1UL << 2);
+	GPIOA->PUPDR  &= ~(3UL << GPIO_PUPDR_PUPD2_Pos);
+
+	// Enable PWR Peripheral Clock
+	RCC->APBENR1 |= RCC_APBENR1_PWREN;
+
+	// Enable access to backup domain and wait until it is ready
+	PWR->CR1 |= PWR_CR1_DBP;
+	while((PWR->CR1 & PWR_CR1_DBP) == 0);
+
+	// Wait for LSE oscillator
+	while((RCC->BDCR & RCC_BDCR_LSERDY) == 0);
+	
+	// Select LSE as the source for LCSO, and enable LCSO
+	RCC->BDCR |= RCC_BDCR_LSCOSEL;
+	RCC->BDCR |= RCC_BDCR_LSCOEN;
+}
+
+
+void rtc_disable_lsco(void)
+{
+	// Disable LSCO
+	RCC->BDCR &= ~RCC_BDCR_LSCOEN;
+
+	// Set PA2 to analog mode
+	GPIOA->MODER &= ~(3UL << GPIO_MODER_MODE2_Pos);
+	GPIOA->MODER |=  (3UL << GPIO_MODER_MODE2_Pos);
+}
+
+
+void rtc_set_calibration(const int32_t ppm_milli)
+{
+	// Convert millippm to calibration pulses, rounded to intage
+	// 1ppm = 1.048576 pulses
+	const int64_t numerator = (int64_t)ppm_milli * 1048576LL;
+	const int32_t pulses = (int32_t)((numerator + 
+				            (numerator >= 0 ? 500000000LL : -500000000LL)) / 1000000000LL);
+
+	// Check the calibration is within range
+	if(pulses < -511 || pulses > 512)
+		return;
+
+	// Wait for previous calibration to finish
+	while(RTC->ICSR & RTC_ICSR_RECALPF);
+
+
+	// Calculate the Calibration Register
+	const uint32_t cal_reg = (pulses > 0)
+                           ? (RTC_CALR_CALP | (512U - (uint32_t)pulses))
+                           : (uint32_t)(-pulses);
+
+	// Unlock RTC registers
+	RTC->WPR = 0xCA;
+	RTC->WPR = 0x53;
+
+	// Set the Calibration Register
+	RTC->CALR = cal_reg;
+	
+	// Lock RTC registers again
+	RTC->WPR = 0xFF;
+}
+
+
 void rtc_set_timedate(const rtc_timedate_t *timedate)
 {
 	if(timedate == NULL) return;
